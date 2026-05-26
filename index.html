@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shop for Y.O.U. — Your Campus. Your Marketplace.</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,600;0,700;1,400&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1a2560;
+    --gold: #f5c325;
+    --gold-light: #fde97a;
+    --blue: #2d4fce;
+    --blue-light: #4d6fe8;
+    --white: #ffffff;
+    --off-white: #f4f6ff;
+    --text: #1a2560;
+    --muted: #6b7bb8;
+    --card-bg: #ffffff;
+    --shadow: 0 4px 32px rgba(26,37,96,0.10);
+    --shadow-lg: 0 12px 56px rgba(26,37,96,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    color: var(--text);
+    background: var(--off-white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5vw;
+    height: 68px;
+    background: rgba(255,255,255,0.92);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 2px 20px rgba(26,37,96,0.08);
+  }
+  .nav-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.7rem;
+    letter-spacing: 2px;
+    color: var(--navy);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-logo .cart-icon {
+    width: 32px; height: 32px;
+    background: var(--gold);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--navy);
+    font-weight: 600; font-size: 0.88rem;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+  .nav-cta {
+    background: var(--navy); color: var(--white);
+    padding: 0.55rem 1.4rem;
+    border-radius: 50px; font-weight: 700; font-size: 0.85rem;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.2s;
+    letter-spacing: 0.5px;
+  }
+  .nav-cta:hover { background: var(--blue); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 100px 5vw 60px;
+    background: var(--navy);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg-circle {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .hero-bg-circle.c1 { width: 600px; height: 600px; right: -100px; top: -100px; }
+  .hero-bg-circle.c2 { width: 300px; height: 300px; right: 200px; bottom: -50px; background: rgba(245,195,37,0.07); }
+  .hero-bg-circle.c3 { width: 200px; height: 200px; left: 100px; bottom: 100px; background: rgba(77,111,232,0.1); }
+
+  .hero-left { position: relative; z-index: 2; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(245,195,37,0.15);
+    border: 1px solid rgba(245,195,37,0.3);
+    color: var(--gold);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    font-size: 0.8rem; font-weight: 700;
+    letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3.5rem, 7vw, 6rem);
+    line-height: 0.95;
+    color: var(--white);
+    margin-bottom: 1rem;
+    animation: fadeUp 0.6s ease 0.1s both;
+  }
+  .hero-title .you {
+    color: var(--gold);
+    display: inline-block;
+    position: relative;
+  }
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.25rem;
+    color: rgba(255,255,255,0.75);
+    font-style: italic;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.6s ease 0.2s both;
+  }
+  .hero-desc {
+    color: rgba(255,255,255,0.6);
+    font-size: 1rem; line-height: 1.7;
+    max-width: 480px;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s ease 0.3s both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.6s ease 0.4s both;
+  }
+  .btn-primary {
+    background: var(--gold); color: var(--navy);
+    padding: 0.85rem 2rem;
+    border-radius: 50px; font-weight: 700; font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(245,195,37,0.4);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(245,195,37,0.5); }
+  .btn-secondary {
+    background: rgba(255,255,255,0.1);
+    border: 1.5px solid rgba(255,255,255,0.25);
+    color: var(--white);
+    padding: 0.85rem 2rem;
+    border-radius: 50px; font-weight: 600; font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .btn-secondary:hover { background: rgba(255,255,255,0.15); border-color: rgba(255,255,255,0.4); }
+
+  .hero-right {
+    display: flex; justify-content: center; align-items: center;
+    position: relative; z-index: 2;
+    animation: fadeUp 0.8s ease 0.3s both;
+  }
+  .phone-mockup {
+    width: 260px;
+    background: #fff;
+    border-radius: 36px;
+    padding: 28px 18px;
+    box-shadow: 0 32px 80px rgba(0,0,0,0.4), 0 0 0 8px rgba(255,255,255,0.08);
+    position: relative;
+  }
+  .phone-notch {
+    width: 80px; height: 22px;
+    background: var(--navy);
+    border-radius: 0 0 16px 16px;
+    margin: 0 auto 18px;
+  }
+  .phone-app-header {
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 10px;
+    border-radius: 12px;
+    margin-bottom: 14px;
+  }
+  .phone-product-card {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--off-white);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 8px;
+  }
+  .product-img {
+    width: 42px; height: 42px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    flex-shrink: 0;
+  }
+  .product-info { flex: 1; }
+  .product-name { font-size: 0.72rem; font-weight: 700; color: var(--navy); }
+  .product-seller { font-size: 0.65rem; color: var(--muted); }
+  .product-price { font-size: 0.72rem; font-weight: 700; color: var(--blue); }
+  .buy-btn {
+    background: var(--gold);
+    color: var(--navy);
+    font-size: 0.6rem;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 50px;
+    white-space: nowrap;
+  }
+  .floating-tag {
+    position: absolute;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 8px 14px;
+    box-shadow: var(--shadow-lg);
+    font-size: 0.8rem; font-weight: 700;
+    color: var(--navy);
+    display: flex; align-items: center; gap: 6px;
+  }
+  .floating-tag.t1 { top: 20%; right: -60px; animation: float 3s ease-in-out infinite; }
+  .floating-tag.t2 { bottom: 25%; left: -70px; animation: float 3s ease-in-out 1.5s infinite; }
+  .floating-tag .dot { width: 8px; height: 8px; border-radius: 50%; }
+
+  /* ── SECTION COMMONS ── */
+  section { padding: 90px 5vw; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--blue);
+    margin-bottom: 0.5rem;
+  }
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.2rem, 4vw, 3.2rem);
+    line-height: 1.05;
+    color: var(--navy);
+    margin-bottom: 1rem;
+  }
+  .section-title span { color: var(--gold); }
+  .section-subtitle {
+    color: var(--muted); font-size: 1.05rem; line-height: 1.7;
+    max-width: 560px;
+  }
+  .section-header { margin-bottom: 3rem; }
+
+  /* ── STATS BAR ── */
+  #stats {
+    background: var(--gold);
+    padding: 0;
+  }
+  .stats-inner {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .stat-item {
+    padding: 2.5rem 2rem;
+    text-align: center;
+    border-right: 1px solid rgba(26,37,96,0.15);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3rem;
+    color: var(--navy);
+    line-height: 1;
+  }
+  .stat-label { font-size: 0.85rem; font-weight: 600; color: rgba(26,37,96,0.7); margin-top: 4px; }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--white);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6vw;
+    align-items: center;
+  }
+  .about-big-card {
+    background: var(--navy);
+    border-radius: 24px;
+    padding: 2.5rem;
+    color: var(--white);
+    position: relative;
+    overflow: hidden;
+  }
+  .about-big-card::before {
+    content: '';
+    position: absolute;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(245,195,37,0.12);
+    top: -60px; right: -60px;
+  }
+  .about-big-card .card-label {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gold-light); margin-bottom: 0.75rem;
+  }
+  .about-big-card h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.9rem; line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .about-big-card p { color: rgba(255,255,255,0.7); font-size: 0.9rem; line-height: 1.7; }
+  .about-mini-cards {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    margin-top: 12px;
+  }
+  .mini-card {
+    background: var(--off-white);
+    border-radius: 16px;
+    padding: 1.2rem;
+  }
+  .mini-card .mini-icon { font-size: 1.6rem; margin-bottom: 0.4rem; }
+  .mini-card h4 { font-size: 0.85rem; font-weight: 700; color: var(--navy); }
+  .mini-card p { font-size: 0.75rem; color: var(--muted); margin-top: 2px; }
+
+  /* ── OBJECTIVES ── */
+  #objectives { background: var(--off-white); }
+  .obj-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .obj-card {
+    background: var(--white);
+    border-radius: 20px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    border-top: 4px solid transparent;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .obj-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); }
+  .obj-card:nth-child(1) { border-top-color: var(--gold); }
+  .obj-card:nth-child(2) { border-top-color: var(--blue); }
+  .obj-card:nth-child(3) { border-top-color: #22c55e; }
+  .obj-card:nth-child(4) { border-top-color: #e84393; }
+  .obj-card:nth-child(5) { border-top-color: #f97316; }
+  .obj-card:nth-child(6) { border-top-color: #8b5cf6; }
+  .obj-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem; line-height: 1;
+    opacity: 0.07;
+    position: absolute;
+    top: 10px; right: 16px;
+    color: var(--navy);
+  }
+  .obj-icon { font-size: 2rem; margin-bottom: 0.8rem; }
+  .obj-card h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: 0.5rem; color: var(--navy); }
+  .obj-card p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+
+  /* ── ADVANTAGES ── */
+  #advantages { background: var(--navy); }
+  #advantages .section-title { color: var(--white); }
+  #advantages .section-subtitle { color: rgba(255,255,255,0.6); }
+  .adv-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+  }
+  .adv-card {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: background 0.25s, transform 0.25s;
+  }
+  .adv-card:hover { background: rgba(255,255,255,0.1); transform: translateY(-4px); }
+  .adv-card .adv-icon {
+    width: 48px; height: 48px;
+    background: var(--gold);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem;
+    margin-bottom: 1rem;
+  }
+  .adv-card h3 { color: var(--white); font-size: 1rem; font-weight: 700; margin-bottom: 0.5rem; }
+  .adv-card p { color: rgba(255,255,255,0.6); font-size: 0.88rem; line-height: 1.65; }
+
+  /* ── CRITERIA ── */
+  #criteria { background: var(--white); }
+  .criteria-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 4rem;
+    align-items: start;
+  }
+  .criteria-intro p { color: var(--muted); line-height: 1.75; margin-top: 1rem; }
+  .criteria-list { display: flex; flex-direction: column; gap: 1rem; }
+  .criteria-item {
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    background: var(--off-white);
+    border-radius: 16px;
+    padding: 1.4rem;
+    border-left: 4px solid var(--gold);
+    transition: border-color 0.2s, transform 0.2s;
+  }
+  .criteria-item:hover { border-left-color: var(--blue); transform: translateX(4px); }
+  .criteria-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.8rem; line-height: 1;
+    color: var(--gold);
+    flex-shrink: 0;
+    min-width: 36px;
+  }
+  .criteria-content h4 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+  .criteria-content p { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* ── HOW IT WORKS ── */
+  #how { background: var(--off-white); }
+  .steps-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    position: relative;
+  }
+  .steps-row::before {
+    content: '';
+    position: absolute;
+    top: 40px; left: 10%; right: 10%;
+    height: 2px;
+    background: linear-gradient(to right, var(--gold), var(--blue));
+    z-index: 0;
+  }
+  .step-card { text-align: center; position: relative; z-index: 1; }
+  .step-circle {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: var(--white);
+    border: 3px solid var(--gold);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.8rem;
+    margin: 0 auto 1rem;
+    box-shadow: var(--shadow);
+    transition: background 0.2s, border-color 0.2s;
+  }
+  .step-card:hover .step-circle { background: var(--navy); border-color: var(--navy); }
+  .step-num {
+    position: absolute;
+    top: -8px; right: calc(50% - 48px);
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.9rem;
+    width: 22px; height: 22px;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .step-card h4 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 0.4rem; }
+  .step-card p { font-size: 0.83rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── REVENUE ── */
+  #revenue { background: var(--navy); }
+  #revenue .section-title { color: var(--white); }
+  #revenue .section-subtitle { color: rgba(255,255,255,0.6); }
+  .revenue-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+  }
+  .revenue-card {
+    background: rgba(255,255,255,0.07);
+    border-radius: 20px;
+    padding: 1.8rem;
+    border: 1px solid rgba(255,255,255,0.1);
+    display: flex; gap: 1.25rem; align-items: flex-start;
+    transition: background 0.2s;
+  }
+  .revenue-card:hover { background: rgba(255,255,255,0.12); }
+  .revenue-icon {
+    font-size: 2rem;
+    width: 56px; height: 56px;
+    background: var(--gold);
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .revenue-card h3 { color: var(--white); font-size: 1rem; font-weight: 700; margin-bottom: 0.4rem; }
+  .revenue-card p { color: rgba(255,255,255,0.6); font-size: 0.87rem; line-height: 1.6; }
+
+  /* ── TIMELINE ── */
+  #timeline { background: var(--off-white); }
+  .timeline-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    position: relative;
+    margin-top: 1rem;
+  }
+  .timeline-row::before {
+    content: '';
+    position: absolute;
+    top: 28px; left: 12.5%; right: 12.5%;
+    height: 3px;
+    background: linear-gradient(to right, var(--gold), var(--blue-light));
+    z-index: 0;
+  }
+  .tl-item { text-align: center; position: relative; z-index: 1; }
+  .tl-dot {
+    width: 56px; height: 56px;
+    border-radius: 50%;
+    margin: 0 auto 1.2rem;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem;
+    box-shadow: var(--shadow);
+  }
+  .tl-item:nth-child(1) .tl-dot { background: var(--gold); }
+  .tl-item:nth-child(2) .tl-dot { background: var(--blue); }
+  .tl-item:nth-child(3) .tl-dot { background: #22c55e; }
+  .tl-item:nth-child(4) .tl-dot { background: #8b5cf6; }
+  .tl-item h4 { font-size: 0.9rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+  .tl-item p { font-size: 0.8rem; color: var(--muted); line-height: 1.55; }
+
+  /* ── TEAM ── */
+  #team { background: var(--white); text-align: center; }
+  .team-badge {
+    display: inline-block;
+    background: var(--navy);
+    color: var(--gold);
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    padding: 1rem 2.5rem;
+    border-radius: 16px;
+    letter-spacing: 3px;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-lg);
+  }
+  #team p { color: var(--muted); max-width: 500px; margin: 0 auto 2rem; }
+  .team-year {
+    display: inline-block;
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    padding: 0.4rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.9rem;
+  }
+
+  /* ── CTA ── */
+  #cta {
+    background: linear-gradient(135deg, var(--gold) 0%, #f9a825 100%);
+    text-align: center;
+    padding: 80px 5vw;
+  }
+  #cta h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    color: var(--navy);
+    margin-bottom: 0.75rem;
+  }
+  #cta p { color: rgba(26,37,96,0.7); font-size: 1.1rem; max-width: 540px; margin: 0 auto 2rem; }
+  .cta-btns { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+  .cta-btn-dark {
+    background: var(--navy); color: var(--white);
+    padding: 0.9rem 2.2rem;
+    border-radius: 50px; font-weight: 700; font-size: 0.95rem;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 4px 20px rgba(26,37,96,0.25);
+  }
+  .cta-btn-dark:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(26,37,96,0.35); }
+  .cta-btn-outline {
+    background: transparent;
+    border: 2px solid rgba(26,37,96,0.35);
+    color: var(--navy);
+    padding: 0.9rem 2.2rem;
+    border-radius: 50px; font-weight: 600; font-size: 0.95rem;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .cta-btn-outline:hover { background: rgba(26,37,96,0.08); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0d1540;
+    color: rgba(255,255,255,0.55);
+    padding: 2.5rem 5vw;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-logo { font-family: 'Bebas Neue', sans-serif; font-size: 1.3rem; color: var(--gold); letter-spacing: 2px; }
+  footer span { color: var(--gold); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    #hero { grid-template-columns: 1fr; text-align: center; }
+    .hero-right { margin-top: 3rem; }
+    .floating-tag { display: none; }
+    #about { grid-template-columns: 1fr; }
+    .obj-grid, .adv-grid { grid-template-columns: 1fr 1fr; }
+    .steps-row, .timeline-row { grid-template-columns: 1fr 1fr; }
+    .steps-row::before, .timeline-row::before { display: none; }
+    .revenue-grid { grid-template-columns: 1fr; }
+    .criteria-layout { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 560px) {
+    .obj-grid, .adv-grid { grid-template-columns: 1fr; }
+    .steps-row, .timeline-row { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="cart-icon">🛒</div>
+    SHOP FOR <span>Y.O.U</span>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#objectives">Objectives</a></li>
+    <li><a href="#advantages">Advantages</a></li>
+    <li><a href="#criteria">Criteria</a></li>
+    <li><a href="#how">How It Works</a></li>
+    <li><a href="#timeline">Timeline</a></li>
+  </ul>
+  <a href="#cta" class="nav-cta">Join the Marketplace</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg-circle c1"></div>
+  <div class="hero-bg-circle c2"></div>
+  <div class="hero-bg-circle c3"></div>
+  <div class="hero-left">
+    <div class="hero-badge">🎓 Team Courage 26/27</div>
+    <h1 class="hero-title">SHOP FOR<br><span class="you">Y.O.U</span></h1>
+    <p class="hero-tagline">"Your Campus. Your Marketplace."</p>
+    <p class="hero-desc">A student-powered online marketplace connecting campus entrepreneurs with their peers — buy, sell, and grow your business right on campus.</p>
+    <div class="hero-btns">
+      <a href="#objectives" class="btn-primary">Explore the Platform</a>
+      <a href="#how" class="btn-secondary">How It Works</a>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="phone-mockup">
+      <div class="phone-notch"></div>
+      <div class="phone-app-header">🛒 SHOP FOR Y.O.U</div>
+      <div class="phone-product-card">
+        <div class="product-img" style="background:#fef9e7;">👕</div>
+        <div class="product-info">
+          <div class="product-name">Custom Tee — Navy Blue</div>
+          <div class="product-seller">by @jadebrand</div>
+          <div class="product-price">$15.00</div>
+        </div>
+        <div class="buy-btn">BUY NOW</div>
+      </div>
+      <div class="phone-product-card">
+        <div class="product-img" style="background:#e8f4ff;">🧁</div>
+        <div class="product-info">
+          <div class="product-name">Baked Goods Box</div>
+          <div class="product-seller">by @camila_bakes</div>
+          <div class="product-price">$10.00</div>
+        </div>
+        <div class="buy-btn">BUY NOW</div>
+      </div>
+      <div class="phone-product-card">
+        <div class="product-img" style="background:#f0fdf4;">📚</div>
+        <div class="product-info">
+          <div class="product-name">Study Notes Bundle</div>
+          <div class="product-seller">by @notesbyomar</div>
+          <div class="product-price">$5.00</div>
+        </div>
+        <div class="buy-btn">BUY NOW</div>
+      </div>
+      <div class="phone-product-card">
+        <div class="product-img" style="background:#fdf4ff;">💅</div>
+        <div class="product-info">
+          <div class="product-name">Nail Art Service</div>
+          <div class="product-seller">by @nailsbytia</div>
+          <div class="product-price">$20.00</div>
+        </div>
+        <div class="buy-btn">BUY NOW</div>
+      </div>
+    </div>
+    <div class="floating-tag t1"><div class="dot" style="background:#22c55e;"></div>150+ Active Sellers</div>
+    <div class="floating-tag t2">🏫 Campus-Wide Reach</div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-inner">
+    <div class="stat-item"><div class="stat-number">150+</div><div class="stat-label">Student Vendors</div></div>
+    <div class="stat-item"><div class="stat-number">500+</div><div class="stat-label">Products Listed</div></div>
+    <div class="stat-item"><div class="stat-number">4</div><div class="stat-label">Revenue Streams</div></div>
+    <div class="stat-item"><div class="stat-number">100%</div><div class="stat-label">Student-Driven</div></div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div class="about-big-card">
+      <div class="card-label">Our Mission</div>
+      <h3>Empowering Every Student Entrepreneur on Campus</h3>
+      <p>Shop for Y.O.U. is a centralized online marketplace built exclusively for students — where creativity meets commerce and campus connections turn into real businesses.</p>
+    </div>
+    <div class="about-mini-cards">
+      <div class="mini-card"><div class="mini-icon">🧑‍💼</div><h4>Sell Anything</h4><p>Clothing, food, services, digital goods & more</p></div>
+      <div class="mini-card"><div class="mini-icon">🔒</div><h4>Safe & Trusted</h4><p>Union-verified sellers and secure transactions</p></div>
+      <div class="mini-card"><div class="mini-icon">📱</div><h4>Mobile-First</h4><p>Browse and buy on the go from any device</p></div>
+      <div class="mini-card"><div class="mini-icon">📣</div><h4>Free Promotion</h4><p>Get instant exposure to the entire campus community</p></div>
+    </div>
+  </div>
+  <div>
+    <div class="section-label">What is Shop for Y.O.U.?</div>
+    <h2 class="section-title">Your Campus.<br><span>Your Marketplace.</span></h2>
+    <p style="color:var(--muted); line-height:1.75; margin-bottom:1.5rem;">Many students run small businesses that go unnoticed because there's no central platform to showcase them. Shop for Y.O.U. changes that by giving every student vendor a digital storefront — right within the Students' Union ecosystem.</p>
+    <p style="color:var(--muted); line-height:1.75; margin-bottom:1.5rem;">Whether you bake, design, tutor, create art, or offer services — this is your stage. And for buyers, it's the easiest way to support your classmates while getting exactly what you need.</p>
+    <div style="display:flex; gap:2rem; flex-wrap:wrap; margin-top:2rem;">
+      <div><div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--navy);">Students First</div><div style="color:var(--muted); font-size:0.85rem;">Built for and by the student community</div></div>
+      <div><div style="font-family:'Bebas Neue',sans-serif; font-size:2rem; color:var(--navy);">Union Backed</div><div style="color:var(--muted); font-size:0.85rem;">Supported and operated by the Students' Union</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- OBJECTIVES -->
+<section id="objectives">
+  <div class="section-header">
+    <div class="section-label">Our Goals</div>
+    <h2 class="section-title">Platform <span>Objectives</span></h2>
+    <p class="section-subtitle">Shop for Y.O.U. was built with clear, student-centred goals that drive every decision we make.</p>
+  </div>
+  <div class="obj-grid">
+    <div class="obj-card"><div class="obj-num">01</div><div class="obj-icon">🚀</div><h3>Foster Student Entrepreneurship</h3><p>Provide a safe, low-barrier platform for students to launch and grow their small businesses with real-world market exposure during their studies.</p></div>
+    <div class="obj-card"><div class="obj-num">02</div><div class="obj-icon">🤝</div><h3>Strengthen Campus Community</h3><p>Create meaningful economic and social connections between students by encouraging peer-to-peer support and engagement on campus.</p></div>
+    <div class="obj-card"><div class="obj-num">03</div><div class="obj-icon">💰</div><h3>Generate Union Revenue</h3><p>Create sustainable income streams for the Students' Union through vendor registration fees, premium listings, advertisements, and sponsorships.</p></div>
+    <div class="obj-card"><div class="obj-num">04</div><div class="obj-icon">🌟</div><h3>Amplify Student Talent</h3><p>Give visibility to student-run businesses that currently go unnoticed by leveraging the Union's network and marketing reach across campus.</p></div>
+    <div class="obj-card"><div class="obj-num">05</div><div class="obj-icon">🏛️</div><h3>Strengthen the University Brand</h3><p>Position the university as a hub of innovation and student development by showcasing tangible entrepreneurial activity through the platform.</p></div>
+    <div class="obj-card"><div class="obj-num">06</div><div class="obj-icon">📈</div><h3>Increase Student Engagement</h3><p>Drive deeper involvement with the Students' Union by offering a practical, everyday benefit that keeps students coming back regularly.</p></div>
+  </div>
+</section>
+
+<!-- ADVANTAGES -->
+<section id="advantages">
+  <div class="section-header">
+    <div class="section-label" style="color:var(--gold-light);">Why It Works</div>
+    <h2 class="section-title">Key <span>Advantages</span></h2>
+    <p class="section-subtitle">Shop for Y.O.U. delivers real, measurable value to students, the Union, and the university as a whole.</p>
+  </div>
+  <div class="adv-grid">
+    <div class="adv-card"><div class="adv-icon">🧑‍🎓</div><h3>Real Business Experience</h3><p>Students gain practical entrepreneurship skills — marketing, pricing, customer service — while still in school, giving them a competitive edge after graduation.</p></div>
+    <div class="adv-card"><div class="adv-icon">🤝</div><h3>Connected Campus Culture</h3><p>When students buy from each other, they build stronger social ties. The marketplace becomes a community hub, not just a transaction platform.</p></div>
+    <div class="adv-card"><div class="adv-icon">💵</div><h3>Union Revenue Opportunities</h3><p>Vendor fees, premium listings, advertisements, and partnerships give the Students' Union multiple recurring revenue streams to fund other initiatives.</p></div>
+    <div class="adv-card"><div class="adv-icon">📣</div><h3>Visibility for Student Talent</h3><p>The platform acts as a built-in marketing engine — giving every registered student business instant exposure to hundreds of potential customers on campus.</p></div>
+    <div class="adv-card"><div class="adv-icon">🎓</div><h3>Elevates University Reputation</h3><p>Demonstrates the university's commitment to innovation and student development — a strong differentiator for prospective students and external stakeholders.</p></div>
+    <div class="adv-card"><div class="adv-icon">📊</div><h3>Scalable & Sustainable</h3><p>The model grows with the student body. New faculties, product categories, and features can be added with minimal overhead as demand increases.</p></div>
+  </div>
+</section>
+
+<!-- CRITERIA -->
+<section id="criteria">
+  <div class="criteria-layout">
+    <div class="criteria-intro">
+      <div class="section-label">Standards & Requirements</div>
+      <h2 class="section-title">Success <span>Criteria</span></h2>
+      <p>These are the benchmarks and standards that Shop for Y.O.U. is designed to meet — ensuring quality, fairness, and sustainability from day one.</p>
+      <br>
+      <p>Each criterion has been developed in consultation with student feedback, union governance requirements, and best practices from similar campus marketplace initiatives globally.</p>
+    </div>
+    <div class="criteria-list">
+      <div class="criteria-item"><div class="criteria-num">01</div><div class="criteria-content"><h4>Student-Only Vendor Access</h4><p>All sellers must be currently enrolled students, verified through their student ID. This ensures the marketplace stays authentic to its mission and protects the community.</p></div></div>
+      <div class="criteria-item"><div class="criteria-num">02</div><div class="criteria-content"><h4>Product & Service Standards</h4><p>All listings must comply with Union and university codes of conduct. Prohibited items and services are clearly listed. A moderation team reviews new listings within 48 hours.</p></div></div>
+      <div class="criteria-item"><div class="criteria-num">03</div><div class="criteria-content"><h4>Transparent Pricing & Fees</h4><p>Vendor registration fees, commission rates, and premium listing costs are publicly displayed. No hidden charges — students know exactly what they pay before signing up.</p></div></div>
+      <div class="criteria-item"><div class="criteria-num">04</div><div class="criteria-content"><h4>Buyer Protection Policy</h4><p>Every transaction is covered by a basic buyer protection policy. Disputes are resolved through the Students' Union, and refund procedures are clearly communicated.</p></div></div>
+      <div class="criteria-item"><div class="criteria-num">05</div><div class="criteria-content"><h4>Measurable Engagement Targets</h4><p>The platform sets quarterly KPIs: active vendor count, monthly transactions, buyer satisfaction score, and Union revenue generated. Results are reported to the SU council.</p></div></div>
+      <div class="criteria-item"><div class="criteria-num">06</div><div class="criteria-content"><h4>Accessibility & Inclusivity</h4><p>The platform must be mobile-friendly, accessible to students with disabilities (WCAG 2.1 AA), and available in at least English. Onboarding support is provided for first-time vendors.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how">
+  <div class="section-header" style="text-align:center; max-width:600px; margin:0 auto 3.5rem;">
+    <div class="section-label">Simple Process</div>
+    <h2 class="section-title">How It <span>Works</span></h2>
+    <p class="section-subtitle" style="margin:0 auto;">Getting started as a buyer or seller takes just minutes.</p>
+  </div>
+  <div class="steps-row">
+    <div class="step-card"><div class="step-circle">🎓<div class="step-num">1</div></div><h4>Register with Student ID</h4><p>Sign up using your university credentials. Verification is instant — your account is live in minutes.</p></div>
+    <div class="step-card"><div class="step-circle">🏪<div class="step-num">2</div></div><h4>Set Up Your Storefront</h4><p>Add your products or services, set prices, upload photos, and write your seller bio. Your shop is live once approved.</p></div>
+    <div class="step-card"><div class="step-circle">📣<div class="step-num">3</div></div><h4>Reach Campus Buyers</h4><p>Your listings are promoted across the SU network, campus noticeboards, and the platform's featured section.</p></div>
+    <div class="step-card"><div class="step-circle">💸<div class="step-num">4</div></div><h4>Sell & Get Paid</h4><p>Accept orders, fulfill them on your terms, and receive payment securely. Scale your business at your own pace.</p></div>
+  </div>
+</section>
+
+<!-- REVENUE STREAMS -->
+<section id="revenue">
+  <div class="section-header">
+    <div class="section-label" style="color:var(--gold-light);">Sustainable Model</div>
+    <h2 class="section-title">Revenue <span>Streams</span></h2>
+    <p class="section-subtitle">Shop for Y.O.U. creates value for the Students' Union through four distinct and scalable income sources.</p>
+  </div>
+  <div class="revenue-grid">
+    <div class="revenue-card"><div class="revenue-icon">📋</div><div><h3>Vendor Registration Fees</h3><p>Students pay a small one-time or semester fee to register as a vendor, generating predictable Union income.</p></div></div>
+    <div class="revenue-card"><div class="revenue-icon">📢</div><div><h3>In-Platform Advertising</h3><p>Campus businesses and external sponsors can purchase banner or featured ad space within the marketplace.</p></div></div>
+    <div class="revenue-card"><div class="revenue-icon">⭐</div><div><h3>Premium Listings</h3><p>Sellers can pay to boost their listings to the top of search results or featured sections for more visibility.</p></div></div>
+    <div class="revenue-card"><div class="revenue-icon">🤝</div><div><h3>Sponsorships & Partnerships</h3><p>Brands targeting the student demographic can sponsor the platform, categories, or events tied to the marketplace.</p></div></div>
+  </div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline">
+  <div class="section-header" style="text-align:center; max-width:600px; margin:0 auto 3.5rem;">
+    <div class="section-label">Roadmap</div>
+    <h2 class="section-title">Business Plan <span>Timeline</span></h2>
+    <p class="section-subtitle" style="margin:0 auto;">A structured four-phase approach from idea to full-scale marketplace operations.</p>
+  </div>
+  <div class="timeline-row">
+    <div class="tl-item"><div class="tl-dot">🔍</div><h4>Research & Planning</h4><p>Conduct student surveys, define platform requirements, study similar marketplaces, and finalize the business model.</p></div>
+    <div class="tl-item"><div class="tl-dot">🚀</div><h4>Start-Up Phase</h4><p>Build the platform, onboard the first cohort of vendors, launch marketing campaigns, and open to campus buyers.</p></div>
+    <div class="tl-item"><div class="tl-dot">📈</div><h4>Growth Phase</h4><p>Expand vendor categories, introduce premium listings, activate advertising partnerships, and launch mobile version.</p></div>
+    <div class="tl-item"><div class="tl-dot">🤝</div><h4>Partnership</h4><p>Formalize sponsorship agreements, explore multi-campus expansion, and establish the platform as a Union institution.</p></div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section id="team" style="background:var(--off-white);">
+  <div class="section-label" style="text-align:center;">Behind the Vision</div>
+  <h2 class="section-title" style="text-align:center; margin-bottom:1rem;">Meet the <span>Team</span></h2>
+  <div class="team-badge">TEAM COURAGE</div>
+  <p>The passionate students behind Shop for Y.O.U. — committed to building a better campus economy for everyone.</p>
+  <div class="team-year">Students' Union 26/27</div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <h2>Ready to Join the Marketplace?</h2>
+  <p>Whether you're a student with something to sell or a buyer looking for great campus finds — Shop for Y.O.U. is your platform.</p>
+  <div class="cta-btns">
+    <a href="#" class="cta-btn-dark">🛒 Start Selling Today</a>
+    <a href="#objectives" class="cta-btn-outline">Learn More</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SHOP FOR <span>Y.O.U.</span></div>
+  <div>Your Campus. Your Marketplace. — <span>Team Courage 26/27</span></div>
+  <div>© 2026 Students' Union. All rights reserved.</div>
+</footer>
+
+</body>
+</html>
